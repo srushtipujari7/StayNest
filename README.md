@@ -6,9 +6,6 @@ StayNest is a full-stack accommodation listing platform that allows users to exp
 
 Built using Node.js, Express.js, MongoDB, and EJS, StayNest brings property discovery, smart search and filters, interactive maps, cloud image management, and secure user authentication together in one simple, responsive, and user-friendly web application.
 
-## 🌐 Live Demo
-
-Coming soon!
 
 ## ✨ Key Features
 
