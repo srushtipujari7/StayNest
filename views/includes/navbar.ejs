@@ -1,0 +1,53 @@
+<nav class="navbar navbar-expand-xl bg-white sticky-top staynest-navbar">
+    <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand staynest-brand" href="/listings">
+            <span class="brand-icon"><i class="fa-solid fa-house"></i></span>
+            <span>StayNest</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav">
+                <a class="nav-link" href="/listings">Explore</a>
+            </div>
+            <form class="staynest-search" action="/listings" method="GET" role="search">
+                <input type="search" name="search" class="form-control search-input" placeholder="Search destination or property" maxlength="100" value="<%= typeof filters !== 'undefined' ? filters.search : '' %>" aria-label="Search properties">
+                <button class="search-btn" type="submit" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+            <div class="navbar-nav ms-auto staynest-nav-actions">
+                <a class="nav-link host-link" href="/listings/new">
+                    <i class="fa-solid fa-plus"></i> List your property
+                </a>
+                <% if(typeof currUser === "undefined" || !currUser){ %>
+                    <a class="nav-link" href="/login">Login</a>
+                    <a class="nav-link signup-btn" href="/signup">Sign up</a>
+                <% }else{ %>
+                    <div class="dropdown">
+                        <button class="btn user-menu dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-circle-user"></i>
+                            <span><%= currUser.username %></span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><span class="dropdown-item-text text-muted">Signed in as <%= currUser.username %></span></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/listings">Explore properties</a></li>
+                            <li><a class="dropdown-item" href="/listings/new">List your property</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form action="/logout" method="POST" class="m-0">
+                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="fa-solid fa-right-from-bracket me-2"></i>Log out
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</nav>
